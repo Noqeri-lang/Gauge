@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module gauge
+
+record BenchmarkPlan { warmup: usize samples: usize iterations: usize }
+
+export function sampleCountValid(samples: usize): bool { return samples >= 3 as usize && samples <= 10000 as usize }
+export function warmupValid(warmup: usize): bool { return warmup <= 10000 as usize }
+export function iterationCountValid(iterations: usize): bool { return iterations > 0 as usize && iterations <= 1000000000 as usize }
+export function planValid(plan: BenchmarkPlan): bool { return warmupValid(plan.warmup) && sampleCountValid(plan.samples) && iterationCountValid(plan.iterations) }
+export function regressionPercentValid(percent: float): bool { return percent >= 0.0 && percent <= 1000.0 }
