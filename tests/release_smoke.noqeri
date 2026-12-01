@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+module gauge_test
+
+export function gaugeSmoke(): bool {
+    let plan = BenchmarkPlan { warmup: 5 as usize samples: 7 as usize iterations: 1000 as usize }
+    return planValid(plan) && regressionPercentValid(2.0)
+}
